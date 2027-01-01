@@ -1,6 +1,25 @@
-# zsh-setup
+<div align="center">
 
-Ambiente de terminal em **zsh + [oh-my-posh](https://ohmyposh.dev)** para desenvolvimento e estudos de segurança ofensiva, instalado com um comando.
+# ⚡ zsh-setup
+
+**Terminal bonito e produtivo para desenvolvimento e segurança ofensiva, instalado com um comando.**
+
+<p>
+  <img alt="Zsh" src="https://img.shields.io/badge/Zsh-5.9-89e051?style=for-the-badge&logo=zsh&logoColor=white">
+  <img alt="oh-my-posh" src="https://img.shields.io/badge/oh--my--posh-tema_pr%C3%B3prio-7aa2f7?style=for-the-badge&logo=windowsterminal&logoColor=white">
+  <img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
+  <img alt="Shell Script" src="https://img.shields.io/badge/Shell-Script-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white">
+</p>
+<p>
+  <img alt="Modo dev" src="https://img.shields.io/badge/modo-dev-9ece6a?style=for-the-badge">
+  <img alt="Modo pentest" src="https://img.shields.io/badge/modo-pentest_autorizado-f7768e?style=for-the-badge">
+  <img alt="Último commit" src="https://img.shields.io/github/last-commit/azumamagus/zsh-setup?style=for-the-badge">
+  <img alt="Estrelas" src="https://img.shields.io/github/stars/azumamagus/zsh-setup?style=for-the-badge">
+</p>
+
+[Instalação](#instalação) • [Desenvolvimento](#desenvolvimento) • [Pentest](#pentest) • [Melhorias futuras](#melhorias-futuras)
+
+</div>
 
 > [!WARNING]
 > As funções de pentest são para laboratórios, CTFs e sistemas com **autorização explícita** do responsável. Testar sistemas sem permissão é crime.
