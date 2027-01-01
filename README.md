@@ -15,6 +15,7 @@ Ambiente de terminal em **zsh + [oh-my-posh](https://ohmyposh.dev)** para desenv
 - [Personalização](#personalização)
 - [Solução de problemas](#solução-de-problemas)
 - [Desinstalação](#desinstalação)
+- [Melhorias futuras](#melhorias-futuras)
 
 ## Instalação
 
@@ -206,3 +207,35 @@ Depois de editar, rode `exec zsh`.
 chsh -s /bin/bash
 ls ~/.zshrc.bak-*      # restaure um backup, se quiser
 ```
+
+## Melhorias futuras
+
+Ideias ainda **não implementadas**. Sugestões são bem-vindas nas issues.
+
+### Pentest ofensivo
+
+Somente dentro do escopo autorizado.
+
+- [ ] SecLists no instalador (wordlists prontas)
+- [ ] `httpx`, `subfinder` e `nuclei` para reconhecimento e verificação web
+- [ ] Burp Suite ou Caido, e mitmproxy, para interceptar requisições
+- [ ] Container Exegol ou Kali para isolar ferramentas pesadas
+- [ ] Layout de `tmux` por trabalho (recon, shell e notas)
+- [ ] Comando `report` para gerar um esqueleto de relatório a partir das notas
+
+### Desenvolvimento web
+
+- [ ] Atalhos do `gh` para abrir PRs e acompanhar o CI
+- [ ] `httpie` e `jq` para testar APIs e filtrar JSON
+- [ ] `mkcert` para HTTPS local
+- [ ] `pnpm` ou `bun`
+- [ ] Comando `killport` para liberar uma porta presa
+
+### Desenvolvimento desktop
+
+- [ ] Rust com Tauri
+- [ ] `build-essential`, `cmake` e `gdb`
+- [ ] Flutter
+- [ ] `distrobox` para testar em outras distribuições
+
+Prioridade sugerida: `tmux`, SecLists, `jq` com `httpie` e `killport`.
