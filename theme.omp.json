@@ -9,6 +9,8 @@
         { "type": "os", "style": "plain", "foreground": "#E95420", "template": "{{ .Icon }} " },
         { "type": "session", "style": "plain", "foreground": "#7aa2f7", "template": "{{ .UserName }}{{ if .SSHSession }}@{{ .HostName }}{{ end }} " },
         { "type": "path", "style": "plain", "foreground": "#7dcfff", "template": "\uf07c {{ .Path }} ", "properties": { "style": "agnoster_short", "max_depth": 3 } },
+        { "type": "text", "style": "plain", "foreground": "#73daca", "template": "{{ if .Env.VPN_IP }}\uf023 {{ .Env.VPN_IP }} {{ end }}" },
+        { "type": "text", "style": "plain", "foreground": "#f7768e", "template": "{{ if .Env.PENTEST_TARGET }}\uf05b {{ .Env.PENTEST_TARGET }} {{ end }}" },
         { "type": "git", "style": "plain", "foreground": "#9ece6a",
           "foreground_templates": [ "{{ if or (.Working.Changed) (.Staging.Changed) }}#e0af68{{ end }}" ],
           "template": "{{ .UpstreamIcon }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",

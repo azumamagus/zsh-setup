@@ -1,8 +1,24 @@
 # zsh-setup
 
-Configuração de zsh com [oh-my-posh](https://ohmyposh.dev): prompt em duas linhas, cores inspiradas no Tokyo Night.
+Ambiente de terminal em **zsh + [oh-my-posh](https://ohmyposh.dev)** para desenvolvimento e estudos de segurança ofensiva, instalado com um comando.
 
-## Instalação (Ubuntu/Debian)
+> [!WARNING]
+> As funções de pentest são para laboratórios, CTFs e sistemas com **autorização explícita** do responsável. Testar sistemas sem permissão é crime.
+
+## Sumário
+
+- [Instalação](#instalação)
+- [O prompt](#o-prompt)
+- [Atalhos básicos](#atalhos-básicos)
+- [Desenvolvimento](#desenvolvimento)
+- [Pentest](#pentest)
+- [Personalização](#personalização)
+- [Solução de problemas](#solução-de-problemas)
+- [Desinstalação](#desinstalação)
+
+## Instalação
+
+Requisitos: Ubuntu 24.04 (ou derivado com `apt`), `sudo` e internet.
 
 ```bash
 git clone https://github.com/azumamagus/zsh-setup.git
@@ -10,33 +26,183 @@ cd zsh-setup
 ./install.sh
 ```
 
-O script instala o zsh, os plugins, o oh-my-posh e a fonte Meslo Nerd, faz backup dos arquivos existentes e define o zsh como shell padrão. Depois, selecione a fonte **MesloLGM Nerd Font** no terminal e faça logout/login.
+O instalador:
 
-Via SSH, a fonte precisa estar no computador onde roda o terminal.
+1. instala zsh, plugins e ferramentas via `apt`;
+2. instala oh-my-posh, a fonte Meslo Nerd e o [mise](https://mise.jdx.dev) pelos instaladores oficiais (`curl | sh`; leia o `install.sh` antes, se preferir);
+3. faz backup (`*.bak-DATA`) dos arquivos que vai substituir;
+4. define o zsh como shell padrão.
 
-## O que aparece no prompt
+Depois, selecione a fonte **MesloLGM Nerd Font** no terminal e faça logout/login. Via SSH, a fonte precisa estar no computador onde roda o terminal.
 
-- **Esquerda:** sistema, usuário (e host via SSH), pasta, branch e alterações do git.
-- **Direita:** código de erro, duração (acima de 2s), Node, Python, PHP, contexto Docker, perfil AWS e hora.
-- **`❯`:** fica vermelho quando o último comando falha.
+Para atualizar: `git pull && ./install.sh`.
 
-## Como usar
+## O prompt
+
+```text
+ bruno  ~/projeto  10.10.14.7  10.10.10.5  main                 1m 12s  22.1.0  14:32
+❯
+```
+
+| Posição | Informação | Quando aparece |
+|---|---|---|
+| Esquerda | sistema, usuário, pasta | sempre (`@host` via SSH) |
+| Esquerda | IP da VPN e alvo | com `pentest on` |
+| Esquerda | branch e alterações | em repositórios git |
+| Direita | código de erro | comando falhou |
+| Direita | duração | acima de 2 s |
+| Direita | Node, Python, PHP | em projetos dessas linguagens |
+| Direita | contexto Docker, perfil AWS | quando definidos |
+| Direita | hora | sempre |
+
+## Atalhos básicos
 
 | Ação | Tecla / comando |
 |---|---|
 | Aceitar sugestão | `→` |
 | Buscar no histórico pelo início do comando | `↑` / `↓` |
-| Buscar em todo o histórico | `Ctrl+R` |
 | Menu de autocompletar | `Tab` |
 | Entrar em uma pasta | digite o caminho, sem `cd` |
-| Comando fora do histórico | comece com um espaço |
-| Listar arquivos | `ll`, `la` |
+| Não gravar um comando no histórico | comece com um espaço |
+| Histórico com data e hora | `history` |
 
-O atalho `composer` usa Docker.
+## Desenvolvimento
+
+### fzf: busca aproximada
+
+| Tecla | Faz |
+|---|---|
+| `Ctrl+R` | busca no histórico |
+| `Ctrl+T` | insere um arquivo no comando |
+| `Alt+C` | entra em uma subpasta |
+
+Exemplo: digite `code ` e pressione `Ctrl+T`.
+
+### zoxide: pular entre pastas
+
+Aprende as pastas que você visita.
+
+```bash
+cd ~/projetos/loja-api   # visite uma vez
+z loja                   # volta de qualquer lugar
+zi                       # escolhe em uma lista
+```
+
+### eza e bat: ver arquivos
+
+```bash
+ll                 # lista detalhada com ícones e status do git
+lt                 # árvore de 2 níveis
+cat app.js         # com cores
+bat -n app.js      # com números de linha
+```
+
+### ripgrep e fd: busca rápida
+
+```bash
+rg "TODO" src/           # texto dentro dos arquivos
+rg -t js "fetch\("       # só em JavaScript
+fd config                # arquivos pelo nome
+fd -e php                # por extensão
+```
+
+### direnv: variáveis por projeto
+
+```bash
+cd meu-projeto
+echo 'export DATABASE_URL=postgres://localhost/dev' > .envrc
+direnv allow       # obrigatório após cada alteração
+```
+
+As variáveis são carregadas ao entrar e removidas ao sair. Coloque `.envrc` no `.gitignore`.
+
+### mise: versões de linguagens
+
+```bash
+mise use node@22           # neste projeto
+mise use -g python@3.12    # global
+mise ls                    # o que está instalado
+```
+
+### lazygit e lazydocker
+
+```bash
+lg     # git: espaço adiciona, c faz commit, P envia, q sai
+lzd    # containers, logs e imagens
+```
+
+## Pentest
+
+Tudo começa desligado. O estado e o alvo valem para todos os terminais.
+
+```bash
+pentest on       # mostra IP da VPN (tun0, tun1, wg0) e alvo no prompt
+pentest          # mostra o estado
+pentest off
+```
+
+### Fluxo de exemplo (laboratório)
+
+```bash
+pentest on
+mkengagement lab-htb          # ~/engagements/lab-htb/{recon,exploits,loot,notes,logs}
+settarget 10.10.10.5
+rec                           # grava a sessão em logs/
+nmap-quick                    # resultados em recon/
+fuzz http://$TARGET
+serve 8000                    # compartilha a pasta atual pela VPN
+exit                          # encerra a gravação
+cleartarget
+```
+
+### Referência
+
+| Comando | Faz |
+|---|---|
+| `settarget <alvo>` | define `$TARGET` (IP, domínio ou CIDR) |
+| `cleartarget` | remove o alvo |
+| `mkengagement <nome>` | cria a estrutura do trabalho (acesso só seu) e entra nela |
+| `rec` | grava o terminal em `logs/` ou `~/.local/share/zsh-logs/` |
+| `nmap-quick [alvo]` | 1000 portas TCP principais, versões e scripts padrão |
+| `nmap-full [alvo]` | todas as portas TCP |
+| `nmap-udp [alvo]` | 100 portas UDP principais (pede `sudo`) |
+| `fuzz [url]` | descoberta de diretórios com ffuf |
+| `serve [porta] [ip]` | servidor HTTP no IP da VPN ou, sem VPN, em `127.0.0.1` |
+
+A wordlist padrão do `fuzz` é a `common.txt` do [SecLists](https://github.com/danielmiessler/SecLists), que **não é instalada** pelo script:
+
+```bash
+git clone --depth 1 https://github.com/danielmiessler/SecLists.git ~/SecLists
+echo 'export WORDLIST=~/SecLists/Discovery/Web-Content/common.txt' >> ~/.zshrc.local
+```
+
+> [!IMPORTANT]
+> Históricos, gravações e a pasta `engagements` podem conter senhas e dados de clientes. Nunca os envie para um repositório e apague-os conforme o acordo do trabalho.
 
 ## Personalização
 
-- Tema: `~/.config/oh-my-posh/theme.omp.json`
-- Shell: `~/.zshrc`
+| Arquivo | Conteúdo |
+|---|---|
+| `~/.zshrc.local` | seus ajustes; o instalador não mexe |
+| `~/.zshrc` | configuração principal |
+| `~/.config/zsh/dev.zsh` | ferramentas de desenvolvimento |
+| `~/.config/zsh/pentest.zsh` | funções de pentest |
+| `~/.config/oh-my-posh/theme.omp.json` | prompt |
 
 Depois de editar, rode `exec zsh`.
+
+## Solução de problemas
+
+| Problema | Solução |
+|---|---|
+| Ícones viram quadrados | selecione a MesloLGM Nerd Font no terminal |
+| Continua abrindo bash | faça logout/login; confira com `echo $SHELL` |
+| `CONFIG URL FETCH FAILED` | o `--config` deve apontar para um arquivo de tema existente |
+| IP da VPN não aparece | rode `pentest on` e confira a interface com `ip a` |
+
+## Desinstalação
+
+```bash
+chsh -s /bin/bash
+ls ~/.zshrc.bak-*      # restaure um backup, se quiser
+```

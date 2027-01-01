@@ -1,0 +1,5 @@
+*.log
+*.bak-*
+.zsh_history
+engagements/
+loot/

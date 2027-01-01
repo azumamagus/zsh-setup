@@ -7,6 +7,8 @@ HISTFILE=~/.zsh_history
 HISTSIZE=50000
 SAVEHIST=50000
 setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE AUTO_CD INTERACTIVE_COMMENTS
+setopt EXTENDED_HISTORY   # guarda data e hora de cada comando
+alias history='fc -il 1'
 
 # Autocompletar com menu, sem diferenciar maiúsculas
 autoload -Uz compinit && compinit
@@ -30,8 +32,17 @@ alias la='ls -A'
 alias grep='grep --color=auto'
 alias composer='docker run --rm -v "$(pwd):/app" composer'
 
+# Módulos (antes do prompt, para as variáveis existirem quando ele for desenhado)
+for f in ~/.config/zsh/{dev,pentest}.zsh; do
+  [[ -r $f ]] && source $f
+done
+unset f
+
 # Prompt
 eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/theme.omp.json)"
+
+# Ajustes só desta máquina (não são sobrescritos pelo instalador)
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # Plugins (syntax-highlighting precisa ser o último)
 for p in zsh-autosuggestions zsh-syntax-highlighting; do
