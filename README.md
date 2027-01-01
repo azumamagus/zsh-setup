@@ -59,6 +59,10 @@ Para atualizar: `git pull && ./install.sh`.
 
 ## O prompt
 
+![Prompt com branch git, alterações, erro, duração e versão do Node](docs/img/prompt.png)
+
+<sub>Imagem ilustrativa gerada a partir da saída real do tema, com dados de demonstração.</sub>
+
 ```text
  bruno  ~/projeto  10.10.14.7  10.10.10.5  main                 1m 12s  22.1.0  14:32
 ❯
@@ -152,6 +156,10 @@ lzd    # containers, logs e imagens
 ```
 
 ## Pentest
+
+![Modo pentest com IP da VPN, alvo e pasta de trabalho](docs/img/pentest.png)
+
+<sub>Imagem ilustrativa gerada a partir da saída real do tema, com dados de demonstração (IPs fictícios).</sub>
 
 Tudo começa desligado. O estado e o alvo valem para todos os terminais.
 
