@@ -25,6 +25,8 @@
         { "type": "node", "style": "plain", "foreground": "#9ece6a", "template": "\ue718 {{ .Full }} ", "properties": { "display_mode": "files" } },
         { "type": "python", "style": "plain", "foreground": "#e0af68", "template": "\ue235 {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} ", "properties": { "display_mode": "context" } },
         { "type": "php", "style": "plain", "foreground": "#bb9af7", "template": "\ue73d {{ .Full }} ", "properties": { "display_mode": "files" } },
+        { "type": "dotnet", "style": "plain", "foreground": "#7aa2f7", "template": "\ue77f {{ .Full }} " },
+        { "type": "project", "style": "plain", "foreground": "#73daca", "template": "{{ if .Target }}\uf0ad {{ .Target }} {{ end }}" },
         { "type": "docker", "style": "plain", "foreground": "#7aa2f7", "template": "\uf308 {{ .Context }} " },
         { "type": "aws", "style": "plain", "foreground": "#ff9e64", "template": "\ue7ad {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }} ", "properties": { "display_default": false } },
         { "type": "time", "style": "plain", "foreground": "#565f89", "template": "{{ .CurrentDate | date \"15:04\" }}" }

@@ -73,6 +73,25 @@ Copy-Item theme.omp.json "$cfg\tema.omp.json"
 Add-Content $PROFILE '. "$HOME\.config\powershell\dev.ps1"'
 ```
 
+### .NET e .NET Framework
+
+Comandos do `dotnet.ps1`, para projetos modernos e legados (Windows Forms incluído). `dnhelp` mostra a lista no terminal.
+
+| Comando | Faz |
+|---|---|
+| `Tab` após `dotnet` | completa subcomandos e opções |
+| `dnr`, `dnb`, `dnt`, `dnw` | `run`, `build`, `test`, `watch run` |
+| `dnoutdated`, `dnvuln` | pacotes desatualizados ou vulneráveis (projetos estilo SDK) |
+| `dnclean` | apaga `bin` e `obj`, com confirmação |
+| `msb`, `msbr` | build e rebuild em Release com o MSBuild do Visual Studio |
+| `nrestore` | restaura pacotes, inclusive `packages.config` |
+| `vst Testes.dll` | testes com `vstest.console` |
+| `sln` | abre a solução da pasta |
+| `netfx` | .NET Framework instalado e targeting packs |
+
+`msb`, `msbr`, `nrestore` e `vst` exigem o Visual Studio ou as Build Tools. O `dnclean` mantém pastas com arquivos versionados no git; DLLs copiadas à mão para `bin` são apagadas, então confira antes com `dnclean -WhatIf`.
+
+
 Use uma Nerd Font no terminal. Opcionais: `ffuf`, `nmap`, `lazygit`, `lazydocker`, `mise` e `direnv`. Ajustes da máquina vão em `~\.config\powershell\local.ps1`.
 
 ## O prompt
@@ -94,6 +113,7 @@ Use uma Nerd Font no terminal. Opcionais: `ffuf`, `nmap`, `lazygit`, `lazydocker
 | Direita | código de erro | comando falhou |
 | Direita | duração | acima de 2 s |
 | Direita | Node, Python, PHP | em projetos dessas linguagens |
+| Direita | SDK do .NET e framework alvo (`net8.0-windows`, `v4.8`) | em projetos .NET |
 | Direita | contexto Docker, perfil AWS | quando definidos |
 | Direita | hora | sempre |
 

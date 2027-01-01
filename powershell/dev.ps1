@@ -62,6 +62,7 @@ function ... { Set-Location ..\.. }
 if (-not (Get-Command composer -ErrorAction SilentlyContinue)) { function composer { docker run --rm -v "$($PWD.Path):/app" composer @args } }
 
 . "$HOME\.config\powershell\pentest.ps1"
+. "$HOME\.config\powershell\dotnet.ps1"
 
 # Ajustes so desta maquina
 if (Test-Path "$HOME\.config\powershell\local.ps1") { . "$HOME\.config\powershell\local.ps1" }
