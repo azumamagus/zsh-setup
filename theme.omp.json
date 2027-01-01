@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt", "alignment": "left", "newline": true,
+      "segments": [
+        { "type": "os", "style": "plain", "foreground": "#E95420", "template": "{{ .Icon }} " },
+        { "type": "session", "style": "plain", "foreground": "#7aa2f7", "template": "{{ .UserName }}{{ if .SSHSession }}@{{ .HostName }}{{ end }} " },
+        { "type": "path", "style": "plain", "foreground": "#7dcfff", "template": "\uf07c {{ .Path }} ", "properties": { "style": "agnoster_short", "max_depth": 3 } },
+        { "type": "git", "style": "plain", "foreground": "#9ece6a",
+          "foreground_templates": [ "{{ if or (.Working.Changed) (.Staging.Changed) }}#e0af68{{ end }}" ],
+          "template": "{{ .UpstreamIcon }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
+          "properties": { "fetch_status": true, "fetch_upstream_icon": true } }
+      ]
+    },
+    {
+      "type": "prompt", "alignment": "right",
+      "segments": [
+        { "type": "status", "style": "plain", "foreground": "#f7768e", "template": "\uf00d {{ .Code }} " },
+        { "type": "executiontime", "style": "plain", "foreground": "#e0af68", "template": "\uf252 {{ .FormattedMs }} ", "properties": { "threshold": 2000, "style": "austin" } },
+        { "type": "node", "style": "plain", "foreground": "#9ece6a", "template": "\ue718 {{ .Full }} ", "properties": { "display_mode": "files" } },
+        { "type": "python", "style": "plain", "foreground": "#e0af68", "template": "\ue235 {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} ", "properties": { "display_mode": "context" } },
+        { "type": "php", "style": "plain", "foreground": "#bb9af7", "template": "\ue73d {{ .Full }} ", "properties": { "display_mode": "files" } },
+        { "type": "docker", "style": "plain", "foreground": "#7aa2f7", "template": "\uf308 {{ .Context }} " },
+        { "type": "aws", "style": "plain", "foreground": "#ff9e64", "template": "\ue7ad {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }} ", "properties": { "display_default": false } },
+        { "type": "time", "style": "plain", "foreground": "#565f89", "template": "{{ .CurrentDate | date \"15:04\" }}" }
+      ]
+    },
+    {
+      "type": "prompt", "alignment": "left", "newline": true,
+      "segments": [
+        { "type": "text", "style": "plain", "foreground": "#bb9af7",
+          "foreground_templates": [ "{{ if gt .Code 0 }}#f7768e{{ end }}" ],
+          "template": "\u276f" }
+      ]
+    }
+  ]
+}
