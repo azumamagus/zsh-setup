@@ -27,6 +27,7 @@
 ## Sumário
 
 - [Instalação](#instalação)
+- [Windows (PowerShell)](#windows-powershell-7-e-51)
 - [O prompt](#o-prompt)
 - [Atalhos básicos](#atalhos-básicos)
 - [Desenvolvimento](#desenvolvimento)
@@ -56,6 +57,23 @@ O instalador:
 Depois, selecione a fonte **MesloLGM Nerd Font** no terminal e faça logout/login. Via SSH, a fonte precisa estar no computador onde roda o terminal.
 
 Para atualizar: `git pull && ./install.sh`.
+
+## Windows (PowerShell 7 e 5.1)
+
+A pasta `powershell/` tem o porte das funções do zsh, com o mesmo tema. Não há instalador: siga os passos abaixo, na raiz do repositório.
+
+```powershell
+'junegunn.fzf','ajeetdsouza.zoxide','eza-community.eza','sharkdp.bat','sharkdp.fd','BurntSushi.ripgrep.MSVC','JanDeDobbeleer.OhMyPosh' |
+    ForEach-Object { winget install -e --id $_ }
+# repita nos dois PowerShell
+Install-Module PSReadLine, Terminal-Icons, PSFzf -Scope CurrentUser -Force -SkipPublisherCheck
+$cfg = "$HOME\.config\powershell"; New-Item -ItemType Directory -Force $cfg
+Copy-Item powershell\*.ps1 $cfg
+Copy-Item theme.omp.json "$cfg\tema.omp.json"
+Add-Content $PROFILE '. "$HOME\.config\powershell\dev.ps1"'
+```
+
+Use uma Nerd Font no terminal. Opcionais: `ffuf`, `nmap`, `lazygit`, `lazydocker`, `mise` e `direnv`. Ajustes da máquina vão em `~\.config\powershell\local.ps1`.
 
 ## O prompt
 
