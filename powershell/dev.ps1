@@ -14,7 +14,13 @@ try { Set-PSReadLineOption -PredictionSource History -PredictionViewStyle Inline
 Set-PSReadLineKeyHandler -Key UpArrow   -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 Set-PSReadLineKeyHandler -Key Tab       -Function MenuComplete
-function history { Get-History | Format-Table Id, StartExecutionTime, CommandLine -AutoSize }   # com data/hora: so a sessao atual
+# historico completo, de todas as sessoes (arquivo do PSReadLine). Filtrar: history git
+Remove-Item Alias:history -Force -ErrorAction SilentlyContinue
+function history([string]$filtro) {
+    $n = 0
+    Get-Content -LiteralPath (Get-PSReadLineOption).HistorySavePath -Encoding utf8 |
+        ForEach-Object { $n++; if (-not $filtro -or $_ -like "*$filtro*") { '{0,5}  {1}' -f $n, $_ } }
+}
 
 # digitar o caminho entra na pasta
 $ExecutionContext.InvokeCommand.CommandNotFoundAction = {
